@@ -1,9 +1,5 @@
-name: Build Jar
-
-on:
-  workflow_dispatch:
-  push:
-    branches: [ main ]
+name: build
+on: [push, pull_request, workflow_dispatch]
 
 jobs:
   build:
@@ -13,12 +9,17 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
-      - name: Make gradlew executable
-        run: chmod +x gradlew
-      - name: Build
-        run: ./gradlew build
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.0
+      - name: Create wrapper if missing
+        run: |
+          if [ ! -f gradlew ] || [ ! -f gradle/wrapper/gradle-wrapper.jar ]; then
+            gradle wrapper --gradle-version 9.2.0
+          fi
+      - run: bash ./gradlew build
       - uses: actions/upload-artifact@v4
         with:
-          name: mod-jar
+          name: mod
           path: build/libs/*.jar
