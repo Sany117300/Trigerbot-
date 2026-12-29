@@ -17,6 +17,12 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Unzip archive
+        run: |
+          if [ -f "HWhelperok-v6-weapon-toggle.zip" ]; then
+            unzip -o "HWhelperok-v6-weapon-toggle.zip"
+          fi
+
       - name: Locate Gradle project root
         run: |
           if [ -f build.gradle ] || [ -f build.gradle.kts ] || [ -f settings.gradle ] || [ -f settings.gradle.kts ]; then
